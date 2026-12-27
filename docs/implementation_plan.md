@@ -311,6 +311,16 @@ Bridge sin configuraciones manuales peligrosas ni exposición a Internet.
 Evaluar hardware, permisos y transporte tras validar el control por sensores en
 el teléfono. No forma parte del primer prototipo.
 
+### Investigación sensorial separada — Moto G22
+
+Las pruebas de sensores se planifican en el Motorola Moto G22 y no forman parte
+de los criterios de aceptación del mouse/teclado ni de la verificación WSS con
+el Moto G(7) Plus descrita arriba. El inventario, las mediciones históricas no
+reproducidas, las condiciones experimentales y las prioridades JSL están en
+[MOTO_G22_SENSOR_TESTING.md](./MOTO_G22_SENSOR_TESTING.md). No asumir que la PWA
+actual expone APIs para esos sensores; primero verificar hardware, permisos,
+frecuencia efectiva y acceso en el dispositivo real.
+
 ## Consideración arquitectónica: separar transporte de controlador
 
 **Este refinamiento aporta el mayor valor a futuro.**

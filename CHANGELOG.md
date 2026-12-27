@@ -1,5 +1,13 @@
 # CHANGELOG - JarBees Mobile
 
+## [Unreleased]
+
+### Documentación
+- Documentado el Moto G22 como dispositivo previsto para experimentos de
+  sensores, separando inventario y mediciones históricas de resultados por
+  verificar; añadido el plan JSL y sus precauciones de almacenamiento y
+  privacidad en [docs/MOTO_G22_SENSOR_TESTING.md](docs/MOTO_G22_SENSOR_TESTING.md).
+
 ## [v2.0.0-motion] - 2026-10-29
 
 ### 🖱️ **JarBees Motion — Control Remoto de Windows desde Android**

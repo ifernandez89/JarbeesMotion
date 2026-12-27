@@ -11,6 +11,7 @@ This document tracks the verification of JarBees Motion on actual hardware. All 
 - **Mobile Device:** Moto G(7) Plus, Android 10 — available to the user; not physically tested by this verification run
 - **Network:** Not tested
 - **Browser:** Brave 1.97.59 (Chromium) — reported by the user; not tested on the Moto G(7) Plus
+- **Sensor experiments:** planned for Motorola Moto G22; no sensor measurements from that device have been verified in this repository. See [Moto G22 sensor testing](docs/MOTO_G22_SENSOR_TESTING.md).
 - **Important:** A local build is not a real-device or end-to-end verification.
 
 ## Phase 0: Build Verification

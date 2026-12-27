@@ -274,6 +274,7 @@ See [Implementation Plan](./docs/implementation_plan.md) for detailed test matri
 - **[Setup Guide](./docs/MOTION_SETUP.md)** - Complete installation instructions
 - **[Protocol Specification](./docs/MOTION_PROTOCOL.md)** - Technical protocol details
 - **[Implementation Plan](./docs/implementation_plan.md)** - Development roadmap
+- **[Moto G22 sensor testing](./docs/MOTO_G22_SENSOR_TESTING.md)** - Experimental sensor inventory, test plan, and safety notes
 - **[Changelog](./CHANGELOG.md)** - Version history
 - **[PWA Features](./PWA_JARBEES.md)** - PWA capabilities
 
