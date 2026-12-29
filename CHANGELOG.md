@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Herramientas y verificación (JSL)
+- Agregado el script PowerShell portable y auto-sanitizado
+  [scripts/jsl-hardware-probe.ps1](scripts/jsl-hardware-probe.ps1) para
+  inventario pasivo por ADB sin permisos de administrador ni drivers manuales.
+- Registrado el primer informe base verificado del Moto G22 (`hawaiip`,
+  `MT6765H`, Android 12, IMU `TDK ICM-42607-P` hasta 200/400 Hz, magnetómetro
+  `MTK` 50 Hz, microSD `15 GB`, USB OTG, GNSS `MEASUREMENTS` y límites SELinux
+  en FM/módem/Wi-Fi) en
+  [docs/reports/JSL_001_MOTO_G22_BASELINE.md](docs/reports/JSL_001_MOTO_G22_BASELINE.md),
+  actualizando el checklist de Sesión 1 (5/7) en
+  [docs/JARBEES_MOBILE_OBSERVATORY.md](docs/JARBEES_MOBILE_OBSERVATORY.md).
+
 ### Documentación
 - Documentada la propuesta de **JarBees Mobile Observatory** (arquitectura
   híbrida Next.js + Capacitor + Kotlin, operación autónoma con microSD,

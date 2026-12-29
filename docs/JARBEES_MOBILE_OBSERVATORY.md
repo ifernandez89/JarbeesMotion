@@ -6,10 +6,12 @@ científica autónomo (**JarBees Mobile Observatory**), junto con la extensión
 radioeléctrica del plan **JSL (`JSL-013` a `JSL-019`)** y su evaluación técnica
 de factibilidad sin privilegios de root.
 
-> **Estado**: propuesta arquitectónica y plan experimental. **No está
-> implementada** ni asume capacidades de hardware no comprobadas aún en el
-> dispositivo físico. Toda funcionalidad de la futura APK debe basarse en los
-> resultados verificados mediante inventario ADB real.
+> **Estado**: propuesta arquitectónica en etapa de validación. El inventario
+> pasivo base del Moto G22 (`JSL-001`, `JSL-002` y límites `JSL-013` a
+> `JSL-018`) ya fue ejecutado y verificado mediante
+> [scripts/jsl-hardware-probe.ps1](../scripts/jsl-hardware-probe.ps1) en
+> [docs/reports/JSL_001_MOTO_G22_BASELINE.md](./reports/JSL_001_MOTO_G22_BASELINE.md).
+> El módulo APK aún no está implementado.
 
 ---
 
@@ -154,7 +156,7 @@ observatorio móvil autónomo.
 | **JSL-013** | Inventario de chips e interfaces de radio | **Alta** | Verificar por ADB pasivo (`getprop`, `dumpsys`, `/sys`/`/proc` legibles por `shell`). |
 | **JSL-014** | Capacidades de diagnóstico MediaTek | **Parcial** | Sin root solo hay telemetría de alto nivel (`TelephonyManager.getAllCellInfo()`: RSRP, RSRQ, RSSI, PCI, EARFCN). Los puertos de diagnóstico de bajo nivel (`/dev/ttyC*`, `MDLogger`) suelen estar bloqueados por SELinux; validar rápido y documentar límite. |
 | **JSL-015** | Disponibilidad de CSI Wi-Fi | **No viable sin root** | Las APIs públicas de Android exponen RSSI/canal/velocidad, no CSI PHY por subportadora (requeriría firmware/driver modificado y root, inexistente para Helio G37). Confirmar restricción y cerrar rápido. |
-| **JSL-016** | Acceso programático al receptor FM | **Baja / dudosa** | Muchas variantes del Moto G22 no traen receptor FM activo y Android no expone API pública FM a apps de terceros. Comprobar presencia de hardware/servicios vía ADB antes de diseñar nada. |
+| **JSL-016** | Acceso programático al receptor FM | **Hardware presente, restringido** | Verificado en esta unidad: chip `mt6631`, app `com.ape.fmradio` y `/dev/fm` con propietario `media:media` (`crw-rw----`), inaccesible de forma directa para APKs sin permisos de sistema. |
 | **JSL-017** | Mediciones GNSS crudas | **Alta (con matices)** | Android 10+ exige soporte de `GnssMeasurementsEvent` sin root (pseudorange, Doppler, C/N0). En Helio G37 puede faltar fase portadora continua (ADR) o doble banda L1/L5; probar a cielo abierto bajo demanda. |
 | **JSL-018** | Factibilidad de acceso a muestras I/Q | **No viable sin root (interno)** | Los módems/Wi-Fi comerciales no exponen I/Q crudos sin root. Documentar la restricción interna y canalizar captura RF/I-Q real vía **USB OTG externo**. |
 | **JSL-019** | Observatorio móvil autónomo | **Alta** | Consolidar captura IMU/magnetómetro/GNSS/microSD en APK y evaluar **USB OTG** (soportado por Moto G22) para conectar un **ESP32-C6** o un **RTL-SDR** usando el teléfono como estación de procesamiento y visualización. |
@@ -171,14 +173,14 @@ observatorio móvil autónomo.
 
 ## 6. Primera sesión de laboratorio y resguardos operativos
 
-### Checklist inicial (`JSL — Sesión 1`)
+### Checklist inicial (`JSL — Sesión 1` · 5/7 completados)
 
-- [ ] Verificar conexión ADB autorizada con el Moto G22
-- [ ] Inventariar sensores y componentes físicos (`JSL-001`, `JSL-013`)
-- [ ] Identificar microSD y verificar almacenamiento disponible (`JSL-002`)
-- [ ] Registrar interfaces y límites de acceso RF/FM/GNSS (`JSL-014` a `JSL-018`)
+- [x] Verificar conexión ADB autorizada con el Moto G22 *(sin drivers manuales ni admin)*
+- [x] Inventariar sensores y componentes físicos (`JSL-001`, `JSL-013`: `TDK ICM-42607-P` hasta 200/400 Hz, magnetómetro `MTK` 50 Hz, USB OTG confirmado)
+- [x] Identificar microSD y verificar almacenamiento disponible (`JSL-002`: `15 GB` libres en `/storage/0000-0000`, `73 GB` libres internos)
+- [x] Registrar interfaces y límites de acceso RF/FM/GNSS (`JSL-014` a `JSL-018`: `MEASUREMENTS` GNSS confirmado, FM `mt6631` restringido a `media:media`, CSI/I-Q internos bloqueados por SELinux)
 - [ ] Medir sensores en reposo durante 60 s (vía app/prototipo + recolección ADB)
-- [ ] Generar informe sanitizado de capacidades y limitaciones
+- [x] Generar informe sanitizado de capacidades y limitaciones ([JSL_001_MOTO_G22_BASELINE.md](./reports/JSL_001_MOTO_G22_BASELINE.md))
 - [ ] Diseñar el módulo `Android Observatory` a partir de lo comprobado
 
 ### Restricciones en la notebook del trabajo
@@ -201,6 +203,8 @@ observatorio móvil autónomo.
 
 ## Referencias del repositorio
 
+- [Informe base verificado del Moto G22 (JSL-001..018)](./reports/JSL_001_MOTO_G22_BASELINE.md)
+- [Script JSL Hardware Probe](../scripts/jsl-hardware-probe.ps1)
 - [Pruebas con Motorola Moto G22 y plan JSL-001..012](./MOTO_G22_SENSOR_TESTING.md)
 - [Plan de implementación de JarBees Motion](./implementation_plan.md)
 - [Checklist de verificación](../VERIFICATION.md)
