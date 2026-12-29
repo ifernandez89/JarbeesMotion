@@ -3,6 +3,13 @@
 ## [Unreleased]
 
 ### Herramientas y verificación (JSL)
+- Diseñado el módulo **Monitor de Energía, Temperatura y Vibración (FFT
+  200–400 Hz)** con arquitectura híbrida Next.js + Capacitor + Kotlin, servicio
+  en primer plano, guardado binario en microSD (`/storage/0000-0000`) y
+  contrato TypeScript en
+  [docs/OBSERVATORY_MONITOR_DESIGN.md](docs/OBSERVATORY_MONITOR_DESIGN.md),
+  completando el ítem 7 de Sesión 1 (`6/7`) en
+  [docs/JARBEES_MOBILE_OBSERVATORY.md](docs/JARBEES_MOBILE_OBSERVATORY.md).
 - Agregado el script PowerShell portable y auto-sanitizado
   [scripts/jsl-hardware-probe.ps1](scripts/jsl-hardware-probe.ps1) para
   inventario pasivo por ADB sin permisos de administrador ni drivers manuales.

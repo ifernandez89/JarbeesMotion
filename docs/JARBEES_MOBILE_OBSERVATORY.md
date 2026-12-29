@@ -173,7 +173,7 @@ observatorio móvil autónomo.
 
 ## 6. Primera sesión de laboratorio y resguardos operativos
 
-### Checklist inicial (`JSL — Sesión 1` · 5/7 completados)
+### Checklist inicial (`JSL — Sesión 1` · 6/7 completados)
 
 - [x] Verificar conexión ADB autorizada con el Moto G22 *(sin drivers manuales ni admin)*
 - [x] Inventariar sensores y componentes físicos (`JSL-001`, `JSL-013`: `TDK ICM-42607-P` hasta 200/400 Hz, magnetómetro `MTK` 50 Hz, USB OTG confirmado)
@@ -181,7 +181,7 @@ observatorio móvil autónomo.
 - [x] Registrar interfaces y límites de acceso RF/FM/GNSS (`JSL-014` a `JSL-018`: `MEASUREMENTS` GNSS confirmado, FM `mt6631` restringido a `media:media`, CSI/I-Q internos bloqueados por SELinux)
 - [ ] Medir sensores en reposo durante 60 s (vía app/prototipo + recolección ADB)
 - [x] Generar informe sanitizado de capacidades y limitaciones ([JSL_001_MOTO_G22_BASELINE.md](./reports/JSL_001_MOTO_G22_BASELINE.md))
-- [ ] Diseñar el módulo `Android Observatory` a partir de lo comprobado
+- [x] Diseñar el módulo `Android Observatory` a partir de lo comprobado ([OBSERVATORY_MONITOR_DESIGN.md](./OBSERVATORY_MONITOR_DESIGN.md))
 
 ### Restricciones en la notebook del trabajo
 
@@ -203,6 +203,7 @@ observatorio móvil autónomo.
 
 ## Referencias del repositorio
 
+- [Diseño del Monitor de Energía, Temperatura y Vibración (FFT 200–400 Hz)](./OBSERVATORY_MONITOR_DESIGN.md)
 - [Informe base verificado del Moto G22 (JSL-001..018)](./reports/JSL_001_MOTO_G22_BASELINE.md)
 - [Script JSL Hardware Probe](../scripts/jsl-hardware-probe.ps1)
 - [Pruebas con Motorola Moto G22 y plan JSL-001..012](./MOTO_G22_SENSOR_TESTING.md)
