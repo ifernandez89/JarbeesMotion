@@ -173,15 +173,15 @@ observatorio móvil autónomo.
 
 ## 6. Primera sesión de laboratorio y resguardos operativos
 
-### Checklist inicial (`JSL — Sesión 1` · 6/7 completados)
+### Checklist inicial (`JSL — Sesión 1` · 7/7 completados ✅)
 
 - [x] Verificar conexión ADB autorizada con el Moto G22 *(sin drivers manuales ni admin)*
 - [x] Inventariar sensores y componentes físicos (`JSL-001`, `JSL-013`: `TDK ICM-42607-P` hasta 200/400 Hz, magnetómetro `MTK` 50 Hz, USB OTG confirmado)
 - [x] Identificar microSD y verificar almacenamiento disponible (`JSL-002`: `15 GB` libres en `/storage/0000-0000`, `73 GB` libres internos)
 - [x] Registrar interfaces y límites de acceso RF/FM/GNSS (`JSL-014` a `JSL-018`: `MEASUREMENTS` GNSS confirmado, FM `mt6631` restringido a `media:media`, CSI/I-Q internos bloqueados por SELinux)
-- [ ] Medir sensores en reposo durante 60 s (vía app/prototipo + recolección ADB)
+- [x] Medir sensores en reposo durante ~60 s (`MAG-001`: `50,00 Hz`, cuantificación `18,75 nT`, $\sigma = 0,141\,\mu\text{T}$ global / `32–60 nT` en ventanas quietas — [MAG_001_STATIONARY_BASELINE.md](./reports/MAG_001_STATIONARY_BASELINE.md))
 - [x] Generar informe sanitizado de capacidades y limitaciones ([JSL_001_MOTO_G22_BASELINE.md](./reports/JSL_001_MOTO_G22_BASELINE.md))
-- [x] Diseñar el módulo `Android Observatory` a partir de lo comprobado ([OBSERVATORY_MONITOR_DESIGN.md](./OBSERVATORY_MONITOR_DESIGN.md))
+- [x] Diseñar el módulo `Android Observatory` a partir de lo comprobado ([OBSERVATORY_MONITOR_DESIGN.md](./OBSERVATORY_MONITOR_DESIGN.md) y [MAGMAPPER_PLAN.md](./MAGMAPPER_PLAN.md))
 
 ### Restricciones en la notebook del trabajo
 
@@ -203,6 +203,8 @@ observatorio móvil autónomo.
 
 ## Referencias del repositorio
 
+- [Plan MagMapper / MagFinder / MagQuest y batería MAG-001..010](./MAGMAPPER_PLAN.md)
+- [Informe MAG-001: caracterización de ruido del magnetómetro](./reports/MAG_001_STATIONARY_BASELINE.md)
 - [Diseño del Monitor de Energía, Temperatura y Vibración (FFT 200–400 Hz)](./OBSERVATORY_MONITOR_DESIGN.md)
 - [Informe base verificado del Moto G22 (JSL-001..018)](./reports/JSL_001_MOTO_G22_BASELINE.md)
 - [Script JSL Hardware Probe](../scripts/jsl-hardware-probe.ps1)

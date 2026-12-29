@@ -3,6 +3,20 @@
 ## [Unreleased]
 
 ### Herramientas y verificación (JSL)
+- Documentado el plan unificado **MagFinder / MagMapper / MagQuest** (marco
+  físico corregido, criterios de umbral con persistencia/histéresis/referencia
+  fija, interoperabilidad GeoJSON con `ArcheoScope Origins` y batería
+  experimental `MAG-001` a `MAG-010`, incluyendo huellas magnéticas con k-NN)
+  en [docs/MAGMAPPER_PLAN.md](docs/MAGMAPPER_PLAN.md), junto con el script de
+  captura y análisis [scripts/mag-001-capture.mjs](scripts/mag-001-capture.mjs).
+- Registrados los resultados empíricos de **`MAG-001`** y **`MAG-002A`**
+  (`2.796` muestras a `50,00 Hz`, incremento de cuantificación `18,75 nT`,
+  ruido observado en ventanas quietas `32–60 nT`, $\sigma = 0,141\,\mu\text{T}$
+  global, `0` excedencias $> 5\sigma$ en esa captura, nota de *aliasing* a
+  `50 Hz` y separación de estados `16,91 / 49,13 / 13,15 µT`) en
+  [docs/reports/MAG_001_STATIONARY_BASELINE.md](docs/reports/MAG_001_STATIONARY_BASELINE.md),
+  completando **7/7** de la Sesión 1 en
+  [docs/JARBEES_MOBILE_OBSERVATORY.md](docs/JARBEES_MOBILE_OBSERVATORY.md).
 - Diseñado el módulo **Monitor de Energía, Temperatura y Vibración (FFT
   200–400 Hz)** con arquitectura híbrida Next.js + Capacitor + Kotlin, servicio
   en primer plano, guardado binario en microSD (`/storage/0000-0000`) y
