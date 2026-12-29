@@ -3,6 +3,13 @@
 ## [Unreleased]
 
 ### Documentación
+- Documentada la propuesta de **JarBees Mobile Observatory** (arquitectura
+  híbrida Next.js + Capacitor + Kotlin, operación autónoma con microSD,
+  extensión radioeléctrica `JSL-013` a `JSL-019`, evaluación de factibilidad
+  sin root en Moto G22 y criterios de sanitización para `JSL Hardware Probe`)
+  en [docs/JARBEES_MOBILE_OBSERVATORY.md](docs/JARBEES_MOBILE_OBSERVATORY.md) y
+  enlazada desde [docs/MOTO_G22_SENSOR_TESTING.md](docs/MOTO_G22_SENSOR_TESTING.md)
+  y [docs/implementation_plan.md](docs/implementation_plan.md).
 - Documentado el Moto G22 como dispositivo previsto para experimentos de
   sensores, separando inventario y mediciones históricas de resultados por
   verificar; añadido el plan JSL y sus precauciones de almacenamiento y

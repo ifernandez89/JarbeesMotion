@@ -84,6 +84,18 @@ funcionalidad implementada. Orden sugerido:
 | JSL-010 | Retroalimentación respiratoria experimental | Baja | Evaluar movimiento con el teléfono inmóvil; no es uso clínico |
 | JSL-011 | Ejecutar un modelo pequeño en Android | Alta | Medir compatibilidad, latencia, RAM, batería y temperatura |
 | JSL-012 | Consumo energético prolongado | Alta | Medir duración, temperatura y pérdidas en una sesión controlada |
+| JSL-013 | Inventario de chips e interfaces de radio | Alta | Verificar por ADB pasivo qué expone el sistema en el Helio G37 |
+| JSL-014 | Capacidades de diagnóstico MediaTek | Media | Comprobar límites SELinux y métricas accesibles vía `TelephonyManager` |
+| JSL-015 | Disponibilidad de CSI Wi-Fi | Baja | Confirmar rápidamente restricción sin root y documentar resultado |
+| JSL-016 | Acceso programático al receptor FM | Baja | Verificar presencia de hardware y servicios/APIs FM por ADB |
+| JSL-017 | Mediciones GNSS crudas | Alta | Verificar `GnssMeasurementsEvent` bajo demanda y campos soportados |
+| JSL-018 | Factibilidad de acceso a muestras I/Q | Baja | Documentar restricción interna sin root y evaluar vía USB OTG |
+| JSL-019 | Observatorio móvil autónomo | Alta | Diseñar módulo APK offline (Capacitor + Kotlin + microSD + OTG) |
+
+El detalle de arquitectura del módulo **JarBees Mobile Observatory**, la
+evaluación de factibilidad sin root para `JSL-013` a `JSL-019` y los resguardos
+para la primera sesión de laboratorio se documentan en
+[JARBEES_MOBILE_OBSERVATORY.md](./JARBEES_MOBILE_OBSERVATORY.md).
 
 Las aplicaciones posibles —detección de cambios magnéticos, análisis de
 vibraciones, reconocimiento de gestos/actividades y cartografía interior— son
@@ -158,6 +170,8 @@ JarBees/
 
 ## Referencias del repositorio
 
+- [Propuesta JarBees Mobile Observatory y línea RF (JSL-013..019)](./JARBEES_MOBILE_OBSERVATORY.md):
+  arquitectura híbrida Capacitor/Kotlin, operación autónoma y factibilidad sin root.
 - [Checklist de verificación](../VERIFICATION.md): pruebas pendientes del
   Bridge/PWA y del dispositivo de control remoto.
 - [Plan de implementación de Motion](./implementation_plan.md): alcance de
